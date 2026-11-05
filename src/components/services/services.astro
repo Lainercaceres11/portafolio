@@ -1,0 +1,138 @@
+---
+import "./services.css";
+
+const services = [
+  {
+    number: "01",
+    icon: "web",
+    title: "Desarrollo web a medida",
+    description:
+      "Sitios web profesionales diseñados para fortalecer la presencia digital de tu negocio y atraer nuevos clientes.",
+    details: [
+      "Landing pages",
+      "Sitios corporativos",
+      "Portafolios profesionales",
+      "Páginas de servicios",
+    ],
+  },
+  {
+    number: "02",
+    icon: "shopping",
+    title: "Tiendas virtuales y catálogos",
+    description:
+      "Soluciones de comercio electrónico para mostrar productos, gestionar compras y facilitar las ventas por internet.",
+    details: [
+      "Tiendas online",
+      "Catálogos digitales",
+      "Carrito de compras",
+      "Integración de pasarelas de pago",
+    ],
+  },
+  {
+    number: "03",
+    icon: "dashboard",
+    title: "Aplicaciones web y sistemas",
+    description:
+      "Aplicaciones personalizadas para digitalizar procesos, administrar información y optimizar las operaciones de tu negocio.",
+    details: [
+      "Paneles administrativos",
+      "Sistemas de reservas",
+      "Gestión de usuarios y roles",
+      "Dashboards y reportes",
+    ],
+  },
+  {
+    number: "04",
+    icon: "code",
+    title: "Desarrollo frontend e integraciones",
+    description:
+      "Interfaces modernas e interactivas conectadas a APIs y servicios externos, con una arquitectura limpia y escalable.",
+    details: [
+      "Desarrollo con React y Next.js",
+      "Integración de APIs REST",
+      "Interfaces desde Figma",
+      "Componentes reutilizables",
+    ],
+  },
+  {
+    number: "05",
+    icon: "responsive",
+    title: "Optimización y experiencia web",
+    description:
+      "Mejoras técnicas y visuales para conseguir sitios más rápidos, accesibles y fáciles de utilizar.",
+    details: [
+      "Diseño responsive",
+      "Optimización de rendimiento",
+      "SEO técnico básico",
+      "Accesibilidad web",
+    ],
+  },
+  {
+    number: "06",
+    icon: "support",
+    title: "Mantenimiento y soporte web",
+    description:
+      "Acompañamiento técnico para mantener tu sitio actualizado, solucionar problemas y agregar nuevas funcionalidades.",
+    details: [
+      "Corrección de errores",
+      "Actualización de contenidos",
+      "Mejoras y nuevas funcionalidades",
+      "Soporte técnico",
+    ],
+  },
+];
+---
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="services-heading">
+    <span class="u-subtitle">Servicios</span>
+    <h2 class="u-title" id="services-title">
+      Soluciones digitales para crecer
+    </h2>
+    <p class="services-intro">
+      Te ayudo a convertir una idea en una experiencia web útil, accesible y
+      lista para conectar con tus clientes.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    {
+      services.map(({ number, icon, title, description, details }) => (
+        <article class="service-card">
+          <div class="service-card__top">
+            <span class="service-card__number" aria-hidden="true">
+              {number}
+            </span>
+          </div>
+          <h3>{title}</h3>
+          <p class="service-card__description">{description}</p>
+          <ul class="service-card__details" aria-label={`Incluye: ${title}`}>
+            {details.map((detail) => (
+              <li>{detail}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <aside class="services-cta" aria-label="Contacto para nuevos proyectos">
+    <div>
+      <span class="services-cta__eyebrow">¿Tienes una idea en mente?</span>
+      <h3>Hagámosla realidad.</h3>
+      <p>Cuéntame qué necesitas y conversemos sobre el siguiente paso.</p>
+    </div>
+    <a
+      class="services-cta__link"
+      href="https://wa.me/573146486981"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hablemos de tu proyecto por WhatsApp (abre en una nueva pestaña)"
+    >
+      Hablemos de tu proyecto
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6"></path>
+      </svg>
+    </a>
+  </aside>
+</section>
