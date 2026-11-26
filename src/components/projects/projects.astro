@@ -6,6 +6,24 @@ const { id } = Astro.props;
 
 const projects = [
   {
+    title: "Viche Purita Manager",
+    description:
+      "Aplicación web desarrollada para gestionar las operaciones de Viche Purita, centralizando el control de productos, inventario, ventas y gastos en una sola plataforma.",
+    stack: [
+      "React",
+      "React Query",
+      "Typescript",
+      "Tailwind CSS",
+      "React Router",
+      "Supabase",
+      "Lucide React",
+      "recharts",
+      "write-excel-file",
+    ],
+    demo: "",
+    code: "https://github.com/Lainercaceres11/purita-manager",
+  },
+  {
     title: "Nutrifit",
     description:
       "NutriFit es una aplicación web para explorar y comparar productos alimentarios. Permite consultar información nutricional y otros indicadores de productos registrados en Open Food Facts.",
@@ -58,7 +76,7 @@ const projects = [
     code: "https://github.com/Lainercaceres11/barber-reservation-frontend-",
   },
   {
-    title: "Viche Purita",
+    title: "Viche Purita Landing Page",
     description:
       "Una landing page para la venta de viche artesanal, con funcionalidades de catálogo de productos, comprar por WhatsApp. La página está optimizada para SEO y es totalmente responsive, adaptándose a diferentes dispositivos y tamaños de pantalla.",
     stack: ["Astro", "Modern css"],
@@ -82,7 +100,7 @@ const projects = [
     ],
     demo: "https://cine-flix-lainer.netlify.app/",
     code: "https://github.com/Lainercaceres11/netflix-clone-react",
-  }
+  },
 ];
 ---
 
@@ -91,46 +109,44 @@ const projects = [
   <h2 class="u-title">Trabajos recientes</h2>
 
   <div class="projects-card__container">
-    {
-      projects.map(({ title, description, stack, demo, code }) => (
-        <article class="projects-card">
-          <h3>{title}</h3>
-          <p>{description}</p>
+    {projects.map(({ title, description, stack, demo, code }) => (
+      <article class="projects-card">
+        <h3>{title}</h3>
+        <p>{description}</p>
 
-          <div class="project-stack">
-            <ul>
-              {stack.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+        <div class="project-stack">
+          <ul>
+            {stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
 
-            <div class="project-link">
-              {demo && (
-                <a
-                  href={demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link__demo"
-                >
-                  <div class="project-link_code">
-                    <Icon name="view" size={24} />
-                    <span>Demo</span>
-                  </div>
-                </a>
-              )}
+          <div class="project-link">
+            {demo && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link__demo"
+              >
+                <div class="project-link_code">
+                  <Icon name="view" size={24} />
+                  <span>Demo</span>
+                </div>
+              </a>
+            )}
 
-              {code && (
-                <a href={code} target="_blank" rel="noopener noreferrer">
-                  <div class="project-link_code">
-                    <Icon name="github" size={24} />
-                    <span>Código</span>
-                  </div>
-                </a>
-              )}
-            </div>
+            {code && (
+              <a href={code} target="_blank" rel="noopener noreferrer">
+                <div class="project-link_code">
+                  <Icon name="github" size={24} />
+                  <span>Código</span>
+                </div>
+              </a>
+            )}
           </div>
-        </article>
-      ))
-    }
+        </div>
+      </article>
+    ))}
   </div>
 </section>
